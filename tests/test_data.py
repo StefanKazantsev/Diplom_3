@@ -1,3 +1,3 @@
 class TestData:
-    test_email = "test001@test.ru"
-    test_pass = "001"
+    test_email = "test123@test.ru"
+    test_pass = "123"

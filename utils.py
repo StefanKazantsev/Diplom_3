@@ -4,7 +4,7 @@ import requests
 import random
 from urls import Urls
 
-@allure.step('Создание нового пользователя')
+@allure.step('создание нового пользователя')
 def register_new_user():
     login_pass_name = login_pass_name_courier_dto()
     response = requests.post(f'{Urls.url_register_new_user}', data=login_pass_name)
@@ -12,7 +12,7 @@ def register_new_user():
     return login_pass_name
 
 
-@allure.step('Создание логина/пароля/имени пользователя')
+@allure.step('создание логин/пароль/имя пользователя')
 def login_pass_name_courier_dto():
     def generate_random_string(length):
         letters = string.ascii_lowercase

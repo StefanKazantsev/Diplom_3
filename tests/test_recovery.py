@@ -15,7 +15,7 @@ class TestOpenPageRecovery:
 
         assert open_page.current_url() == Urls.url_recovery_pass
 
-    @allure.title('Тест, ввод почты и нажатие на кнопку «Восстановить»')
+    @allure.title('Тест ввод почты и нажатие на кнопку «Восстановить»')
     def test_click_button_recovery(self, driver):
         open_page = PageLogin(driver)
         open_page.open_page(Urls.url_recovery_pass)
@@ -25,7 +25,7 @@ class TestOpenPageRecovery:
 
         assert open_page.current_url() == Urls.url_recovery_pass_email_pass
 
-    @allure.title('Тест, клик по кнопке показать/скрыть пароль делает поле активным — подсвечивает его')
+    @allure.title('Тест клик по кнопке показать/скрыть пароль делает поле активным — подсвечивает его')
     def test_click_visible_pass(self, driver):
         open_page = PageLogin(driver)
         open_page.open_page(Urls.url_login)

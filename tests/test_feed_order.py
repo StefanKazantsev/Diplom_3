@@ -8,7 +8,7 @@ from utils import register_new_user
 @allure.feature("Тест Ленты заказов")
 class TestFeedOrderPage:
 
-    @allure.title('Тест, при клике на заказ, откроется всплывающее окно с деталями')
+    @allure.title('Тест если кликнуть на заказ, откроется всплывающее окно с деталями')
     def test_feed_order_open_order_detailed(self, driver):
         open_feed = PageFeedOrder(driver)
         open_feed.open_page(Urls.url_base)
@@ -19,7 +19,7 @@ class TestFeedOrderPage:
 
         assert open_feed.current_url() == open_feed.get_href_first_order()
 
-    @allure.title('Тест заказов пользователя из раздела «История заказов» отображаются на странице «Лента заказов»')
+    @allure.title('Тест заказы пользователя из раздела «История заказов» отображаются на странице «Лента заказов»')
     def test_feed_order_history_order(self, driver):
         new_user = register_new_user()
         open_feed = PageFeedOrder(driver)
@@ -38,7 +38,7 @@ class TestFeedOrderPage:
 
         assert id_in_modal in id_in_feed_order
 
-    @allure.title('Тест, при создании нового заказа, счётчик Выполнено за всё время увеличивается')
+    @allure.title('Тест при создании нового заказа счётчик Выполнено за всё время увеличивается')
     def test_feed_order_total_counter(self, driver):
         new_user = register_new_user()
         open_feed = PageFeedOrder(driver)
@@ -61,7 +61,7 @@ class TestFeedOrderPage:
 
         assert frist_total < second_total
 
-    @allure.title('Тест, при создании нового заказа счётчик Выполнено за сегодня увеличивается')
+    @allure.title('Тест при создании нового заказа счётчик Выполнено за сегодня увеличивается')
     def test_feed_order_counter_today(self, driver):
         new_user = register_new_user()
         open_feed = PageFeedOrder(driver)
@@ -84,7 +84,7 @@ class TestFeedOrderPage:
 
         assert frist_total_today < second_total_today
 
-    @allure.title('Тест, после оформления заказа его номер появляется в разделе В работе')
+    @allure.title('Тест после оформления заказа его номер появляется в разделе В работе')
     def test_feed_order_id_in_work(self, driver):
         new_user = register_new_user()
         open_feed = PageFeedOrder(driver)

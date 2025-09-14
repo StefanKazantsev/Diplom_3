@@ -6,7 +6,7 @@ from utils import register_new_user
 @allure.feature("Тест профиля")
 class TestOpenPageProfile:
 
-    @allure.title('Тест, переход по клику на «Личный кабинет»')
+    @allure.title('Тест переход по клику на «Личный кабинет»')
     def test_open_page_profile(self, driver):
         new_user = register_new_user()
         open_login = PageProfile(driver)
@@ -19,7 +19,7 @@ class TestOpenPageProfile:
 
         assert open_login.get_value_login() == new_user["email"]
 
-    @allure.title('Тест, переход в раздел «История заказов»')
+    @allure.title('Тест переход в раздел «История заказов»')
     def test_open_history_order(self, driver):
         new_user = register_new_user()
         open_login = PageProfile(driver)
@@ -33,7 +33,7 @@ class TestOpenPageProfile:
 
         assert open_login.get_value_history_order() == 'История заказов'
 
-    @allure.title('Тест, выход из аккаунта')
+    @allure.title('Тест выход из аккаунта')
     def test_logout_profile(self, driver):
         new_user = register_new_user()
         open_login = PageProfile(driver)
