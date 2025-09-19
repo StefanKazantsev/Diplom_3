@@ -10,7 +10,7 @@ class TestOpenPageProfile:
     def test_open_page_profile(self, driver):
         new_user = register_new_user()
         open_login = PageProfile(driver)
-        open_login.open_page(Urls.url_base)
+        open_login.navigate(Urls.url_base)
         open_login.click_button_profile_header()
         open_login.enter_email_password(new_user["email"], new_user["password"])
         open_login.click_button_login()
@@ -23,7 +23,7 @@ class TestOpenPageProfile:
     def test_open_history_order(self, driver):
         new_user = register_new_user()
         open_login = PageProfile(driver)
-        open_login.open_page(Urls.url_base)
+        open_login.navigate(Urls.url_base)
         open_login.click_button_profile_header()
         open_login.enter_email_password(new_user["email"], new_user["password"])
         open_login.click_button_login()
@@ -37,7 +37,7 @@ class TestOpenPageProfile:
     def test_logout_profile(self, driver):
         new_user = register_new_user()
         open_login = PageProfile(driver)
-        open_login.open_page(Urls.url_base)
+        open_login.navigate(Urls.url_base)
         open_login.click_button_profile_header()
         open_login.enter_email_password(new_user["email"], new_user["password"])
         open_login.click_button_login()
@@ -46,4 +46,4 @@ class TestOpenPageProfile:
         open_login.click_button_logout()
         open_login.wait_text_in_logout()
 
-        assert open_login.current_url() == Urls.url_login
+        assert open_login.get_current_url() == Urls.url_login

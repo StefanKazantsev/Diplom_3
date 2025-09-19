@@ -11,3 +11,4 @@ class ProfilePageLocators:
     locator_button_history_order = By.XPATH, ".//a[text()='История заказов']"
     locator_button_logout = By.XPATH, ".//button[text()='Выход']"
     locator_text_in_page_login = By.XPATH, ".//h2[text()='Вход']"
+    locator_overlay = By.CSS_SELECTOR, "img.Modal_modal__loading__3534A"

@@ -3,9 +3,7 @@ from selenium import webdriver
 from .urls import Urls
 
 
-@pytest.fixture(
-    # scope="session"
-)
+@pytest.fixture
 def driver_chrome():
     chrome = webdriver.Chrome()
     chrome.maximize_window()
@@ -14,9 +12,7 @@ def driver_chrome():
     chrome.quit()
 
 
-@pytest.fixture(
-    # scope="session"
-)
+@pytest.fixture
 def driver_firefox():
     firefox = webdriver.Firefox()
     firefox.maximize_window()

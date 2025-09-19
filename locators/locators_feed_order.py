@@ -22,5 +22,9 @@ class FeedOrderLocators:
     locator_total_counter_today = By.XPATH, "//p[contains(text(), 'Выполнено за сегодня')]/following-sibling::p"
     locator_in_work = By.CSS_SELECTOR, "ul.OrderFeed_orderListReady__1YFem > li"
     locator_load_animation_moda_order = By.CSS_SELECTOR, "img[alt='loading animation']"
+    locator_overlay = By.CSS_SELECTOR, "img.Modal_modal__loading__3534A"
+    locator_overlay_2 = By.XPATH, "//div[@class='Modal_modal_overlay__x2ZCr']"
+    locator_all_orders_ready_message = By.XPATH, f"//*[contains(text(), 'Все текущие заказы готовы!')]"
+
 
 

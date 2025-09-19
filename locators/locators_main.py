@@ -18,3 +18,4 @@ class MainLocators:
     locator_button_login = By.XPATH, ".//button[text()='Войти']"
     locator_button_get_order = By.XPATH, ".//button[text()= 'Оформить заказ']"
     locator_modal_get_order = By.XPATH, ".//p[text()= 'Ваш заказ начали готовить']"
+    locator_overlay = By.CSS_SELECTOR, "img.Modal_modal__loading__3534A"

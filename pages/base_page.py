@@ -2,6 +2,7 @@ from selenium.webdriver import ActionChains
 from selenium.webdriver.chrome.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+import allure
 
 
 class BasePage:
@@ -9,6 +10,7 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout=10)
 
+    @allure.step('открываем главную страницу')
     def navigate(self, url):
         self.driver.get(url)
 
@@ -38,6 +40,7 @@ class BasePage:
     def wait_for_element_invisible(self, locator):
         return self.wait.until(expected_conditions.invisibility_of_element_located(locator))
 
+    @allure.step('получаем текущий url')
     def get_current_url(self):
         return self.driver.current_url
 

@@ -10,17 +10,17 @@ class TestMainPage:
     @allure.title('Тест переход по клику на «Конструктор»')
     def test_open_main_constructor(self, driver):
         open_main = PageMain(driver)
-        open_main.open_page(Urls.url_base)
+        open_main.navigate(Urls.url_base)
         open_main.click_button_profile_header()
         open_main.click_button_constructor()
         open_main.wait_tab_bulka()
 
-        assert open_main.current_url() == Urls.url_base
+        assert open_main.get_current_url() == Urls.url_base
 
     @allure.title('Тест переход по клику на «Лента заказов»')
     def test_open_main_feed_order(self, driver):
         open_main = PageMain(driver)
-        open_main.open_page(Urls.url_base)
+        open_main.navigate(Urls.url_base)
         open_main.click_button_profile_header()
         open_main.click_button_constructor()
         open_main.wait_tab_bulka()
@@ -32,7 +32,7 @@ class TestMainPage:
     @allure.title('Тест если кликнуть на ингредиент, появится всплывающее окно с деталями')
     def test_open_main_click_ingredient(self, driver):
         open_main = PageMain(driver)
-        open_main.open_page(Urls.url_base)
+        open_main.navigate(Urls.url_base)
         open_main.click_button_profile_header()
         open_main.click_button_constructor()
         open_main.wait_tab_bulka()
@@ -44,7 +44,7 @@ class TestMainPage:
     @allure.title('Тест всплывающее окно закрывается кликом по крестику')
     def test_open_main_click_close_modal_ingredient(self, driver):
         open_main = PageMain(driver)
-        open_main.open_page(Urls.url_base)
+        open_main.navigate(Urls.url_base)
         open_main.click_button_profile_header()
         open_main.click_button_constructor()
         open_main.wait_tab_bulka()
@@ -58,7 +58,7 @@ class TestMainPage:
     @allure.title('Тест при добавлении ингредиента в заказ, увеличивается каунтер данного ингредиента')
     def test_open_main_take_ingredient(self, driver):
         open_main = PageMain(driver)
-        open_main.open_page(Urls.url_base)
+        open_main.navigate(Urls.url_base)
         open_main.click_button_constructor()
         open_main.add_ingredient_to_order()
 
@@ -68,7 +68,7 @@ class TestMainPage:
     def test_open_main_take_ingredient(self, driver):
         new_user = register_new_user()
         open_main = PageMain(driver)
-        open_main.open_page(Urls.url_base)
+        open_main.navigate(Urls.url_base)
         open_main.click_button_profile_header()
         open_main.enter_email_password(new_user["email"], new_user["password"])
         open_main.click_button_login()

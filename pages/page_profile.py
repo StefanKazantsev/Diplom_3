@@ -1,27 +1,17 @@
 import allure
-from locators.locators_page_login import RecoveryPageLocators
 from pages.base_page import BasePage
 from locators.locators_page_profile import ProfilePageLocators
 
 
 class PageProfile(BasePage):
-    # локаторы
 
     def __init__(self, driver):
         super().__init__(driver)
 
-    @allure.step('открываем главную страницу')
-    def open_page(self, url):
-        self.navigate(url)
-
     @allure.step('нажимаем на кнопку профиля в хедере')
     def click_button_profile_header(self):
-        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay)
+        self.wait_for_element_invisible(ProfilePageLocators.locator_overlay)
         self.click_element(ProfilePageLocators.locator_page_main_profile)
-
-    @allure.step('получаем текущий url')
-    def current_url(self):
-        return self.get_current_url()
 
     @allure.step('заполняем поле email, password')
     def enter_email_password(self, email, password):
@@ -50,7 +40,7 @@ class PageProfile(BasePage):
 
     @allure.step('нажимаем на кнопку выход')
     def click_button_logout(self):
-        self.wait_for_element_invisible(RecoveryPageLocators.locator_overlay)
+        self.wait_for_element_invisible(ProfilePageLocators.locator_overlay)
         self.click_element(ProfilePageLocators.locator_button_logout)
 
     @allure.step('ожидаем текст на странице разлогина')
